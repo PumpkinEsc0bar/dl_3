@@ -126,27 +126,11 @@ with tab_predict:
                     options=[p.name for p in sample_files],
                     key="sample_selector",
                 )
-                b_prev, b_next, b_clear = st.columns(3)
-                with b_prev:
-                    if st.button("Previous Sample", use_container_width=True):
-                        idx = [p.name for p in sample_files].index(selected_name)
-                        prev_name = sample_files[(idx - 1) % len(sample_files)].name
-                        st.session_state["sample_selector"] = prev_name
-                        st.session_state.pop("last_prediction", None)
-                        st.rerun()
-                with b_next:
-                    if st.button("Next Sample", use_container_width=True):
-                        idx = [p.name for p in sample_files].index(selected_name)
-                        next_name = sample_files[(idx + 1) % len(sample_files)].name
-                        st.session_state["sample_selector"] = next_name
-                        st.session_state.pop("last_prediction", None)
-                        st.rerun()
-                with b_clear:
-                    if st.button("Reset Result", use_container_width=True):
-                        st.session_state.pop("last_prediction", None)
-                        st.rerun()
+                if st.button("Reset Result", use_container_width=True):
+                    st.session_state.pop("last_prediction", None)
+                    st.rerun()
 
-                chosen_path = SAMPLES_DIR / st.session_state["sample_selector"]
+                chosen_path = SAMPLES_DIR / selected_name
                 selected_img = Image.open(chosen_path)
                 source_caption = f"Repo sample: `{chosen_path}`"
                 true_label_hint = infer_true_label(chosen_path.name)
